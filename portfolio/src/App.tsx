@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { MotionConfig, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useState } from 'react'
 import { Contact } from './components/Contact'
@@ -41,6 +42,7 @@ export default function App() {
       <Footer />
       <Dock />
       <ProjectModal project={explaining} onClose={closeExplainer} />
+      <Analytics />
     </MotionConfig>
   )
 }
