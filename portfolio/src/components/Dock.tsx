@@ -50,8 +50,8 @@ function DockItem({ mouseX, label, children, onClick, href, round }: DockItemPro
       ref={ref}
       style={{ width: size, height: size, y: lift }}
       className={`relative flex items-center justify-center transition-colors ${surface}`}
-      onHoverStart={() => setHovered(true)}
-      onHoverEnd={() => setHovered(false)}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
       whileTap={{ scale: 0.85 }}
     >
       <AnimatePresence>
@@ -113,8 +113,15 @@ export function Dock() {
       initial={{ y: 80, opacity: 0, x: '-50%' }}
       animate={{ y: 0, opacity: 1, x: '-50%' }}
       transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 0.6 }}
-      onMouseMove={(e) => mouseX.set(e.clientX)}
-      onMouseLeave={() => mouseX.set(Infinity)}
+      onPointerMove={(e) => {
+        // Magnify follows a real mouse only. A finger tap also sends a pointer
+        // event but never a "leave", which left the tapped icon stuck enlarged.
+        if (e.pointerType === 'mouse') mouseX.set(e.clientX)
+      }}
+      onPointerLeave={() => mouseX.set(Infinity)}
+      onPointerUp={(e) => {
+        if (e.pointerType !== 'mouse') mouseX.set(Infinity)
+      }}
       className="fixed bottom-6 left-1/2 z-50 flex h-14 items-end gap-2 rounded-full border border-zinc-200/80 bg-white/80 px-3 pb-2 shadow-lg shadow-black/[0.08] backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/80 dark:shadow-black/50"
     >
       <DockItem mouseX={mouseX} label="Home" onClick={() => scrollToTarget(0)}>
