@@ -1,6 +1,5 @@
 import { MotionConfig, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useState } from 'react'
-import { Articles } from './components/Articles'
 import { Contact } from './components/Contact'
 import { Credentials } from './components/Credentials'
 import { Dock } from './components/Dock'
@@ -11,6 +10,7 @@ import { Marquee } from './components/Marquee'
 import { ProjectModal } from './components/ProjectModal'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
+import { Spotlight } from './components/Spotlight'
 import type { Project } from './data/content'
 import { initSmoothScroll } from './lib/scroll'
 
@@ -29,12 +29,11 @@ export default function App() {
       <main>
         <Hero />
         <Skills />
-        <Marquee label="Projects" secondary={['Quality Gates', 'Automation', 'AI Pipelines', 'Full-Stack']} />
-        <Projects onExplain={setExplaining} />
         <Marquee label="Experience" secondary={['Test', 'Ship', 'Measure', 'Iterate']} />
         <Experience />
-        <Marquee label="Articles" secondary={['Quantum', 'Neuroscience', 'Curiosity', 'Writing']} />
-        <Articles />
+        <Marquee label="Projects" secondary={['Quality Gates', 'Automation', 'AI Pipelines', 'Full-Stack']} />
+        <Projects onExplain={setExplaining} />
+        <Spotlight />
         <Credentials />
         <Marquee label="Contact" />
         <Contact />

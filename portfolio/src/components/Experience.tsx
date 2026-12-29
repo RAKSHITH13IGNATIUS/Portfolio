@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Briefcase, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { experience } from '../data/content'
+import { scrollToCenter } from '../lib/scroll'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -11,7 +12,7 @@ export function Experience() {
   return (
     <section id="experience" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
       <SectionHeading
-        index="03"
+        index="02"
         eyebrow="Experience"
         title={
           <>
@@ -31,6 +32,7 @@ export function Experience() {
 
               <Reveal delay={i * 0.08}>
                 <div
+                  id={`experience-card-${i}`}
                   className={`card-surface brand-hover overflow-hidden ${isOpen ? 'shadow-xl shadow-black/5' : ''}`}
                 >
                   <button
@@ -50,7 +52,8 @@ export function Experience() {
                         {job.role}
                       </span>
                       <span className="mt-1 block text-sm text-zinc-500 dark:text-zinc-400">
-                        {job.company} · {job.location}
+                        {job.company}
+                        {job.location && ` · ${job.location}`}
                       </span>
                     </span>
                     <motion.span
@@ -69,6 +72,11 @@ export function Experience() {
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                        onAnimationComplete={() => {
+                          // Once fully open (and any other card has closed), bring it to the middle of the screen.
+                          const card = document.getElementById(`experience-card-${i}`)
+                          if (card && open === i) scrollToCenter(card)
+                        }}
                       >
                         <div className="border-t border-zinc-100 px-6 pt-5 pb-7 sm:px-7 sm:pl-[5.25rem] dark:border-white/5">
                           <ul className="space-y-3">

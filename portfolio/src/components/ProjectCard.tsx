@@ -31,7 +31,18 @@ export function ProjectCard({ project, index, count, progress, variant, onExplai
 
   return (
     <article
-      className={`card-surface brand-hover group flex flex-col overflow-hidden ${
+      role="button"
+      tabIndex={0}
+      aria-label={`Explain ${project.title}`}
+      onClick={() => onExplain(project)}
+      onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          onExplain(project)
+        }
+      }}
+      className={`card-surface brand-hover group flex cursor-pointer flex-col overflow-hidden ${
         variant === 'track' ? 'h-[min(33rem,calc(100vh-15.5rem))] w-[min(78vw,34rem)] shrink-0' : 'h-full'
       }`}
     >
@@ -103,7 +114,10 @@ export function ProjectCard({ project, index, count, progress, variant, onExplai
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 pt-5">
           <motion.button
             type="button"
-            onClick={() => onExplain(project)}
+            onClick={(e) => {
+              e.stopPropagation()
+              onExplain(project)
+            }}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 400, damping: 17 }}
@@ -117,6 +131,7 @@ export function ProjectCard({ project, index, count, progress, variant, onExplai
               href={link.href}
               target="_blank"
               rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="group/link inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
             >
               {link.label === 'GitHub' && <GithubIcon size={14} />}

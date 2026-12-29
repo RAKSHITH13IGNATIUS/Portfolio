@@ -27,11 +27,11 @@ const icons: Record<SkillGroup['icon'], LucideIcon> = {
 const spans = [
   'md:col-span-3',
   'md:col-span-3',
-  'md:col-span-2',
-  'md:col-span-2',
-  'md:col-span-2',
   'md:col-span-3',
   'md:col-span-3',
+  'md:col-span-2',
+  'md:col-span-2',
+  'md:col-span-2',
 ]
 
 function trackPointer(e: MouseEvent<HTMLElement>) {
@@ -63,22 +63,24 @@ export function Skills() {
                 onMouseMove={trackPointer}
                 className="card-surface spotlight brand-hover group h-full p-6"
               >
-                <div className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 transition-[transform,color,background-color] duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-rose-500/10 group-hover:text-rose-600 dark:bg-blue-500/15 dark:text-blue-400 dark:group-hover:text-rose-400">
-                    <Icon size={19} strokeWidth={1.8} />
-                  </span>
-                  <h3 className="text-lg font-semibold">{group.title}</h3>
+                <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
+                  <Icon
+                    size={14}
+                    strokeWidth={2}
+                    className="text-blue-600 transition-colors group-hover:text-rose-600 dark:text-blue-400 dark:group-hover:text-rose-400"
+                  />
+                  <h3 className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase">{group.title}</h3>
                   <span className="ml-auto font-mono text-[11px] text-zinc-400">
                     {String(group.items.length).padStart(2, '0')}
                   </span>
                 </div>
-                <ul className="mt-5 flex flex-wrap gap-2">
+                <ul className="mt-4 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <motion.li
                       key={item}
                       whileHover={{ y: -3 }}
                       transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                      className="cursor-default rounded-full border border-zinc-200 bg-white px-3 py-1.5 font-mono text-xs text-zinc-700 hover:border-blue-400/60 hover:text-zinc-950 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300 dark:hover:border-blue-400/50 dark:hover:text-white"
+                      className="cursor-default rounded-xl border border-blue-500/15 bg-blue-500/[0.06] px-3.5 py-2 text-[15px] font-semibold text-ink transition-colors hover:border-rose-400/50 hover:bg-rose-500/[0.07] dark:border-blue-400/20 dark:bg-blue-400/10 dark:text-white dark:hover:border-rose-400/50"
                     >
                       {item}
                     </motion.li>

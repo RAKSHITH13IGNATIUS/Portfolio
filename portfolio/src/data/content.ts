@@ -7,8 +7,7 @@ export const profile = {
   phone: '+91 93531 52727',
   phoneHref: 'tel:+919353152727',
   summary:
-    'B.Tech CSE (2026) engineer specializing in test automation, CI/CD quality gates, functional/regression/API testing, and LLM-powered automation pipelines. Recognized among top performers at NASSCOM Innovation Event, Mumbai (2026). Agile Scrum Master building reliable, production-grade web and farmer-facing agritech platforms.',
-  resume: '/Rakshith_Ignatius_R_Resume.pdf',
+    'B.Tech CSE (2026) engineer specializing in test automation, CI/CD quality gates, functional/regression/API testing, and LLM-powered automation pipelines. Recognized among top performers at NASSCOM Innovation Event, Mumbai (2026). Agile Scrum Master who loves building things from scratch.',
   github: 'https://github.com/RAKSHITH13IGNATIUS',
   linkedin: 'https://www.linkedin.com/in/rakshith-ignatius/',
 }
@@ -20,21 +19,6 @@ export type SkillGroup = {
 }
 
 export const skills: SkillGroup[] = [
-  {
-    title: 'Test Automation',
-    icon: 'automation',
-    items: ['Selenium WebDriver', 'PyTest', 'Page Object Model (POM)', 'Allure Reports', 'axe (WCAG)'],
-  },
-  {
-    title: 'Testing Types',
-    icon: 'testing',
-    items: ['Manual', 'Functional', 'Regression', 'E2E', 'API', 'Smoke', 'Accessibility'],
-  },
-  {
-    title: 'QA Process',
-    icon: 'process',
-    items: ['Test Case Design & Execution', 'JIRA', 'STLC', 'SDLC', 'Agile/Scrum'],
-  },
   { title: 'Languages', icon: 'languages', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'] },
   {
     title: 'Tools & CI/CD',
@@ -51,6 +35,21 @@ export const skills: SkillGroup[] = [
     icon: 'analytics',
     items: ['A/B Testing', 'Funnel & Cohort Analysis', 'Mixpanel', 'Google Analytics', 'Power BI'],
   },
+  {
+    title: 'Test Automation',
+    icon: 'automation',
+    items: ['Selenium WebDriver', 'PyTest', 'Page Object Model (POM)', 'Allure Reports', 'axe (WCAG)'],
+  },
+  {
+    title: 'Testing Types',
+    icon: 'testing',
+    items: ['Manual', 'Functional', 'Regression', 'E2E', 'API', 'Smoke', 'Accessibility'],
+  },
+  {
+    title: 'QA Process',
+    icon: 'process',
+    items: ['Test Case Design & Execution', 'JIRA', 'STLC', 'SDLC', 'Agile/Scrum'],
+  },
 ]
 
 export type Link = { label: string; href: string }
@@ -58,7 +57,7 @@ export type Link = { label: string; href: string }
 export type Experience = {
   role: string
   company: string
-  location: string
+  location?: string
   period: string
   tags: string[]
   bullets: string[]
@@ -66,6 +65,27 @@ export type Experience = {
 }
 
 export const experience: Experience[] = [
+  {
+    role: 'Software Development Intern',
+    company: 'Florix Technologies',
+    location: 'Bengaluru',
+    period: 'Feb 2026 – Jun 2026',
+    tags: ['Next.js 14', 'Supabase', 'PostgreSQL', 'RLS & RBAC', 'Cloudflare Pages', 'Vercel', 'WordPress'],
+    bullets: [
+      'Single-handedly delivered handwritingaone.com, a fully production-ready website, end to end: domain, DNS and nameservers through build, launch and go-live.',
+      'Designed, built, tested, and deployed Arambha LMS (Next.js 14, Supabase PostgreSQL & Auth) from schema design to production on Cloudflare Pages via GitHub CI/CD; Lighthouse scores: Performance >85, SEO >90.',
+      'Architected a normalized PostgreSQL schema with Row-Level Security (RLS) and RBAC for learner, trainer, and admin roles.',
+      'Built the CA-Poojari portal (SSR, dynamic routing, webinar registration) on Vercel, with authenticated admin dashboards and full CRUD.',
+      'Represented Florix at the NASSCOM Innovation Event, Mumbai (Feb 2026), where the team was recognised among the top performers.',
+    ],
+    links: [
+      { label: 'handwritingaone.com', href: 'https://handwritingaone.com' },
+      {
+        label: 'Internship Certificate',
+        href: 'https://drive.google.com/file/d/10Wz8uHdldc-BC6nOZojzApF_33RvxVYs/view?usp=sharing',
+      },
+    ],
+  },
   {
     role: 'Freelance AI Automation Engineer',
     company: 'BigHaat Agro Pvt. Ltd. (Kisan Vedika Blog)',
@@ -89,17 +109,15 @@ export const experience: Experience[] = [
     ],
   },
   {
-    role: 'Software Development Intern',
-    company: 'Florix Technologies',
-    location: 'Bengaluru',
-    period: 'Feb 2026 – Jun 2026',
-    tags: ['Next.js 14', 'Supabase', 'PostgreSQL', 'RLS & RBAC', 'Cloudflare Pages', 'Vercel'],
+    role: 'QA Intern',
+    company: 'Instawork',
+    period: '3-Month Internship',
+    tags: ['Data Quality', 'AI Training Data', 'QA Standards'],
     bullets: [
-      'Designed, built, tested, and deployed Arambha LMS (Next.js 14, Supabase PostgreSQL & Auth) to Cloudflare Pages via GitHub CI/CD; Lighthouse scores: Performance >85, SEO >90.',
-      'Architected normalized PostgreSQL schema with Row-Level Security (RLS) and RBAC for learner, trainer, and admin roles.',
-      'Built the CA-Poojari portal (SSR, dynamic routing, webinar registration, authenticated CRUD admin dashboard) on Vercel, and deployed handwritingaone.com WordPress end-to-end.',
+      'Worked on data quality for AI systems during a 3-month QA internship, reviewing video data against set standards so it was ready for use.',
+      'Saw first-hand how much good AI depends on clean, consistent data.',
     ],
-    links: [{ label: 'handwritingaone.com', href: 'https://handwritingaone.com' }],
+    links: [],
   },
 ]
 
@@ -176,6 +194,10 @@ export const projects: Project[] = [
     links: [
       { label: 'GitHub', href: 'https://github.com/RAKSHITH13IGNATIUS/Senipy_' },
       { label: 'Live Demo', href: 'https://senipy.vercel.app' },
+      {
+        label: 'Global Summit Finalist',
+        href: 'https://www.linkedin.com/posts/rakshith-ignatius_techglobalsummit-innovationjourney-engineeringideas-activity-7272667713150361600-croi',
+      },
     ],
     hue: ['#18181B', '#52525B'],
     explainer: {
@@ -204,7 +226,10 @@ export const projects: Project[] = [
     description:
       'End-to-end n8n, OpenAI API, Python, webhooks, and REST API pipeline generating 1,000+ SEO blog posts & matching images with an AI QA review step.',
     tech: ['n8n', 'OpenAI API', 'Python', 'Webhooks', 'REST APIs'],
-    links: [{ label: 'GitHub', href: 'https://github.com/RAKSHITH13IGNATIUS/7-Mini-Automation-tools-' }],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/RAKSHITH13IGNATIUS/7-Mini-Automation-tools-' },
+      { label: 'Production Output', href: 'https://drive.google.com/drive/folders/1212k-SU_CiN-8BxYVWgf79bUHGJuwRhL' },
+    ],
     hue: ['#09090B', '#27272A'],
     explainer: {
       overview:
@@ -233,7 +258,6 @@ export const projects: Project[] = [
       'FastAPI & React mobile-first app preventing food waste. Awarded ₹1.2L seed grant from DERBI Foundation and recognized by DSU E-Cell (2026).',
     tech: ['FastAPI', 'React', 'REST APIs', 'JIRA'],
     links: [
-      { label: 'GitHub', href: 'https://github.com/RAKSHITH13IGNATIUS/freshminder' },
       {
         label: 'DSU E-Cell Recognition',
         href: 'https://www.linkedin.com/feed/update/urn:li:activity:7445525910025547776/',
@@ -283,28 +307,40 @@ export const projects: Project[] = [
   },
 ]
 
-export type Article = {
+export type LinkedInPost = {
+  /** Post URN used for the embed, e.g. urn:li:activity:<id> or urn:li:ugcPost:<id> */
+  urn: string
+  /** Public link to the post */
+  href: string
   title: string
-  year: string
-  topic: string
-  excerpt: string
-  href?: string
+  detail: string
 }
 
-export const articles: Article[] = [
+export const spotlight = {
+  title: 'NASSCOM Innovation Event, Mumbai',
+  badge: 'Top Performer · Feb 2026',
+  description:
+    'Represented Florix Technologies at the NASSCOM Innovation Event in Mumbai. After an overnight build sprint, our team was recognised among the top performers of the event.',
+  post: {
+    urn: 'urn:li:activity:7433903717231271936',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7433903717231271936/',
+    title: 'NASSCOM Innovation Event',
+    detail: 'Feb 2026',
+  } as LinkedInPost,
+}
+
+export const linkedinPosts: LinkedInPost[] = [
   {
-    title: 'Could Microsoft’s Majorana Chip Be the Quantum Breakthrough I’ve Been Hoping For?',
-    year: '2024',
-    topic: 'Quantum Computing',
-    excerpt:
-      'Exploring Majorana chip technology, technical innovations, and quantum computing implications.',
+    urn: 'urn:li:ugcPost:7433904988680052737',
+    href: 'https://www.linkedin.com/posts/rakshith-ignatius_nasscom-techcommunity-innovationindia-ugcPost-7433904988680052737-4yaA/',
+    title: 'Two Days at NASSCOM, Mumbai',
+    detail: 'Feb 2026',
   },
   {
-    title: 'A Fraction Behind: The Science of Living in the Past',
-    year: '2024',
-    topic: 'Neuroscience',
-    excerpt:
-      'The neuroscience of the ~80ms perception delay between sensory input and conscious reality.',
+    urn: 'urn:li:activity:7445525910025547776',
+    href: 'https://www.linkedin.com/feed/update/urn:li:activity:7445525910025547776/',
+    title: 'DSU E-Cell Recognition',
+    detail: 'FreshMinder · 2026',
   },
 ]
 
@@ -337,18 +373,30 @@ export const achievements: { title: string; detail: string; href?: string }[] = 
     detail: 'SENIPY',
     href: 'https://www.linkedin.com/posts/rakshith-ignatius_techglobalsummit-innovationjourney-engineeringideas-activity-7272667713150361600-croi',
   },
-  { title: 'DERBI Foundation Seed Fund Recipient', detail: '2024' },
-  { title: 'DSU Code Red 24-Hour Hackathon', detail: '2024' },
-  { title: 'AzDevHack', detail: 'Azure & GitHub Copilot Hackathon · 2025' },
+  { title: 'DERBI Foundation Seed Fund Recipient', detail: '2024', href: 'https://drive.google.com/drive/folders/1RscJXaVI-uJwpfya3BEnZs7vPyxvXvVE' },
+  {
+    title: 'DSU Code Red 24-Hour Hackathon',
+    detail: '2024',
+    href: 'https://drive.google.com/file/d/1QT9QZ-JvkkW2pbNeyb6fKWxAPYkk_Dei/view?usp=drive_link',
+  },
+  {
+    title: 'AzDevHack',
+    detail: 'Azure & GitHub Copilot Hackathon · 2025',
+    href: 'https://drive.google.com/file/d/1pCxsT7l1Nw43kWfXZ-zXgf2bXrYHmhAg/view?usp=drive_link',
+  },
   { title: 'NASA Space Apps Challenge', detail: 'Team Lead' },
   { title: 'Ideaverse 2K25 Hackathon', detail: 'Organiser' },
-  { title: 'RINEX', detail: 'Campus Ambassador' },
+  {
+    title: 'RINEX',
+    detail: 'Campus Ambassador',
+    href: 'https://drive.google.com/file/d/1a2OzlfF7WAPeGKi2e-UOY5psN948zGGn/view?usp=sharing',
+  },
 ]
 
 export const certifications = [
-  { title: 'GitHub Copilot + Azure Workshop', issuer: 'Microsoft', year: '2024' },
-  { title: 'Data Science using Python', issuer: 'NPTEL', year: '2025' },
-  { title: 'Introduction to IoT', issuer: 'NPTEL', year: '2024' },
+  { title: 'GitHub Copilot + Azure Workshop', issuer: 'Microsoft', year: '2024', href: 'https://drive.google.com/drive/folders/1RscJXaVI-uJwpfya3BEnZs7vPyxvXvVE' },
+  { title: 'Data Science using Python', issuer: 'NPTEL', year: '2025', href: 'https://drive.google.com/drive/folders/1RscJXaVI-uJwpfya3BEnZs7vPyxvXvVE' },
+  { title: 'Introduction to IoT', issuer: 'NPTEL', year: '2024', href: 'https://drive.google.com/drive/folders/1RscJXaVI-uJwpfya3BEnZs7vPyxvXvVE' },
   {
     title: 'Agentic AI: From Learners to Builders',
     issuer: 'IBM',
@@ -357,10 +405,3 @@ export const certifications = [
   },
   { title: 'SQL for Everyone', issuer: 'Udemy', year: '' },
 ] as { title: string; issuer: string; year: string; href?: string }[]
-
-export const stats = [
-  { value: '750', label: 'agritech articles automated for BigHaat' },
-  { value: '1,000+', label: 'SEO posts shipped by an AI pipeline' },
-  { value: '₹1.2L', label: 'seed grant for FreshMinder' },
-  { value: '50K+', label: 'records through an ETL pipeline' },
-]

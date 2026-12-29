@@ -7,10 +7,10 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { projectFilters, projects, type Project, type ProjectCategory } from '../data/content'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import { scrollToTarget } from '../lib/scroll'
+import { scrollByDelta, scrollToTarget } from '../lib/scroll'
 import { ProjectCard } from './ProjectCard'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
@@ -94,6 +94,30 @@ function HorizontalProjects({ items, filter, onFilter, onExplain }: LayoutProps)
     }
   }, [count, distance])
 
+  // The track is driven by vertical page scroll. Sideways input (trackpad swipe, Shift+wheel,
+  // tilt wheel) is turned into the same scroll, so swiping right-to-left moves through projects too.
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return
+      const rect = section.getBoundingClientRect()
+      const pinned = rect.top <= 1 && rect.bottom >= window.innerHeight - 1
+      if (!pinned) return
+      const atStart = rect.top >= -1 && e.deltaX < 0
+      const atEnd = rect.bottom <= window.innerHeight + 1 && e.deltaX > 0
+      if (atStart || atEnd) return
+      e.preventDefault()
+      e.stopPropagation()
+      // Convert sideways pixels to the vertical scroll that moves the cards by the same amount.
+      const verticalRange = section.offsetHeight - window.innerHeight
+      const ratio = distance.get() > 0 ? verticalRange / distance.get() : 1
+      scrollByDelta(e.deltaX * ratio)
+    }
+    section.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    return () => section.removeEventListener('wheel', onWheel, { capture: true })
+  }, [distance])
+
   const handleFilter = (value: Filter) => {
     onFilter(value)
     const top = sectionRef.current?.getBoundingClientRect().top ?? 0
@@ -111,7 +135,7 @@ function HorizontalProjects({ items, filter, onFilter, onExplain }: LayoutProps)
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-end justify-between gap-6 px-6 pt-16">
           <div>
             <p className="mb-3 flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-zinc-500 uppercase dark:text-zinc-400">
-              <span className="text-accent font-semibold">02</span>
+              <span className="text-accent font-semibold">03</span>
               <span className="h-px w-8 bg-gradient-to-r from-blue-500/70 to-rose-500/70" />
               <span className="text-blue-700/80 dark:text-blue-300/80">Selected Work</span>
             </p>
@@ -165,7 +189,7 @@ function StackedProjects({ items, filter, onFilter, onExplain }: LayoutProps) {
   return (
     <section id="projects" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
       <SectionHeading
-        index="02"
+        index="03"
         eyebrow="Selected Work"
         title={
           <>

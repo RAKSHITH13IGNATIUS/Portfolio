@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Award, GraduationCap, Trophy } from 'lucide-react'
-import { achievements, certifications, education, stats } from '../data/content'
+import { achievements, certifications, education } from '../data/content'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -17,7 +17,7 @@ function CardTitle({ icon: Icon, children }: { icon: typeof Trophy; children: st
 
 export function Credentials() {
   return (
-    <section id="credentials" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
+    <section id="credentials" className="relative z-10 mx-auto max-w-6xl px-6 pt-10 pb-28">
       <SectionHeading
         index="05"
         eyebrow="Recognition"
@@ -29,19 +29,6 @@ export function Credentials() {
       />
 
       <div className="mt-14 grid gap-4 md:grid-cols-4">
-        {stats.map((stat, i) => (
-          <Reveal key={stat.label} delay={i * 0.06}>
-            <motion.div
-              whileHover={{ y: -4 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-              className="card-surface brand-hover h-full p-6"
-            >
-              <p className="text-accent font-display text-4xl font-bold tracking-tight">{stat.value}</p>
-              <p className="mt-2 text-sm leading-snug text-zinc-600 dark:text-zinc-400">{stat.label}</p>
-            </motion.div>
-          </Reveal>
-        ))}
-
         <Reveal className="md:col-span-2 md:row-span-2">
           <div className="card-surface brand-hover h-full p-7">
             <CardTitle icon={Trophy}>Achievements &amp; Leadership</CardTitle>

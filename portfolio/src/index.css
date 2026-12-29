@@ -181,7 +181,7 @@
 }
 
 @utility card-surface {
-  @apply rounded-3xl border border-zinc-200 bg-white backdrop-blur-sm dark:border-zinc-800 dark:bg-surface-dark;
+  @apply rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-surface-dark;
 }
 
 @utility spotlight {
