@@ -10,7 +10,7 @@ export function Experience() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section id="experience" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
+    <section id="experience" className="relative z-10 page py-28">
       <SectionHeading
         index="02"
         eyebrow="Experience"

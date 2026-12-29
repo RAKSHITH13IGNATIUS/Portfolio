@@ -180,6 +180,61 @@
   -webkit-text-stroke: 1px rgb(37 99 235 / 0.16);
 }
 
+/* ---------- Responsive page width ----------
+   One rule for every section, so the layout adapts device to device:
+   phones get tight side padding, big monitors get a wider column and
+   slightly larger type instead of empty margins. */
+:root {
+  --page-max: 72rem;
+  --page-pad: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-pad: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-pad: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --page-max: 76rem;
+    --page-pad: 3rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: 17px;
+  }
+  :root {
+    --page-max: 94rem;
+    --page-pad: 3.5rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+  :root {
+    --page-max: 100rem;
+    --page-pad: 4rem;
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
 @utility card-surface {
   @apply rounded-3xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-surface-dark;
 }

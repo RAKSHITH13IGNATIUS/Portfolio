@@ -148,7 +148,7 @@ export function Contact() {
   const toast = status === 'sent' || status === 'error' ? toasts[status] : null
 
   return (
-    <section id="contact" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
+    <section id="contact" className="relative z-10 page py-28">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
         <div>
           <SectionHeading

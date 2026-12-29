@@ -17,7 +17,7 @@ function CardTitle({ icon: Icon, children }: { icon: typeof Trophy; children: st
 
 export function Credentials() {
   return (
-    <section id="credentials" className="relative z-10 mx-auto max-w-6xl px-6 pt-10 pb-28">
+    <section id="credentials" className="relative z-10 page pt-10 pb-28">
       <SectionHeading
         index="05"
         eyebrow="Recognition"

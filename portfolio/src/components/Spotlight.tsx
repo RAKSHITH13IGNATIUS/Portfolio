@@ -41,7 +41,7 @@ function ViewOnLinkedIn({ href }: { href: string }) {
 
 export function Spotlight() {
   return (
-    <section id="spotlight" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
+    <section id="spotlight" className="relative z-10 page py-28">
       <SectionHeading
         index="04"
         eyebrow="Spotlight"

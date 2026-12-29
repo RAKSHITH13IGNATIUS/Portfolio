@@ -132,7 +132,7 @@ function HorizontalProjects({ items, filter, onFilter, onExplain }: LayoutProps)
       className="relative z-10"
     >
       <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-end justify-between gap-6 px-6 pt-16">
+        <div className="page flex flex-wrap items-end justify-between gap-6 pt-16">
           <div>
             <p className="mb-3 flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-zinc-500 uppercase dark:text-zinc-400">
               <span className="text-accent font-semibold">03</span>
@@ -146,7 +146,7 @@ function HorizontalProjects({ items, filter, onFilter, onExplain }: LayoutProps)
           <FilterTabs value={filter} onChange={handleFilter} />
         </div>
 
-        <div className="mx-auto mt-7 flex w-full max-w-6xl items-center gap-4 px-6">
+        <div className="page mt-7 flex items-center gap-4">
           <span className="font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
             {String(active + 1).padStart(2, '0')}
           </span>
@@ -165,7 +165,7 @@ function HorizontalProjects({ items, filter, onFilter, onExplain }: LayoutProps)
           <motion.div
             ref={trackRef}
             style={{ x }}
-            className="flex w-max gap-6 pr-[8vw] pl-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] will-change-transform"
+            className="flex w-max gap-6 pr-[8vw] pl-[max(var(--page-pad),calc((100vw-var(--page-max))/2))] will-change-transform"
           >
             {items.map((project, i) => (
               <ProjectCard
@@ -187,7 +187,7 @@ function HorizontalProjects({ items, filter, onFilter, onExplain }: LayoutProps)
 
 function StackedProjects({ items, filter, onFilter, onExplain }: LayoutProps) {
   return (
-    <section id="projects" className="relative z-10 mx-auto max-w-6xl px-6 py-28">
+    <section id="projects" className="page relative z-10 py-28">
       <SectionHeading
         index="03"
         eyebrow="Selected Work"

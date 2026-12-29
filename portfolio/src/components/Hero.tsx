@@ -127,7 +127,7 @@ export function Hero() {
 
       <motion.div
         style={{ scale, opacity }}
-        className="relative mx-auto grid min-h-screen max-w-6xl origin-top grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 pt-24 pb-36 sm:gap-16 sm:pt-28 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20 [@media(max-height:820px)]:pt-20 [@media(max-height:820px)]:pb-32"
+        className="page relative grid min-h-screen origin-top grid-cols-[minmax(0,1fr)] items-center gap-12 pt-24 pb-36 sm:gap-16 sm:pt-28 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20 [@media(max-height:820px)]:pt-20 [@media(max-height:820px)]:pb-32"
       >
         <div>
           <motion.div style={{ y: badgeY }}>
