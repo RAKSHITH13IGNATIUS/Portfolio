@@ -108,7 +108,7 @@ export function Experience() {
                                   href={link.href}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="group inline-flex items-center gap-1 text-sm font-medium text-zinc-950 underline-offset-4 hover:underline dark:text-white"
+                                  className="group inline-flex min-h-10 items-center gap-1 text-sm font-medium text-zinc-950 underline-offset-4 hover:underline dark:text-white"
                                 >
                                   {link.label}
                                   <ArrowUpRight

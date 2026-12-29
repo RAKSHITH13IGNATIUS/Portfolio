@@ -132,7 +132,7 @@ export function ProjectCard({ project, index, count, progress, variant, onExplai
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="group/link inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+              className="group/link inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
             >
               {link.label === 'GitHub' && <GithubIcon size={14} />}
               {link.label}

@@ -7,7 +7,7 @@ import { SectionHeading } from './SectionHeading'
 // collapsed=1 keeps long captions folded behind LinkedIn's "…more" so the image stays in view
 const embedUrl = (urn: string) => `https://www.linkedin.com/embed/feed/update/${urn}?collapsed=1`
 
-function PostEmbed({ post, height }: { post: LinkedInPost; height: number }) {
+function PostEmbed({ post, className }: { post: LinkedInPost; className: string }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-white/10">
       <iframe
@@ -15,8 +15,7 @@ function PostEmbed({ post, height }: { post: LinkedInPost; height: number }) {
         title={`LinkedIn post: ${post.title}`}
         loading="lazy"
         allowFullScreen
-        className="block w-full"
-        style={{ height }}
+        className={`block w-full ${className}`}
       />
     </div>
   )
@@ -28,7 +27,7 @@ function ViewOnLinkedIn({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="group inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950 underline-offset-4 hover:underline dark:text-white"
+      className="group inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-zinc-950 underline-offset-4 hover:underline dark:text-white"
     >
       <LinkedinIcon size={15} />
       View on LinkedIn
@@ -70,7 +69,7 @@ export function Spotlight() {
               </div>
             </div>
             <div className="md:col-span-3">
-              <PostEmbed post={spotlight.post} height={560} />
+              <PostEmbed post={spotlight.post} className="h-[470px] sm:h-[560px]" />
             </div>
           </div>
         </div>
@@ -86,7 +85,7 @@ export function Spotlight() {
                   <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">{post.detail}</span>
                 </div>
                 <div className="mt-5 flex-1">
-                  <PostEmbed post={post} height={480} />
+                  <PostEmbed post={post} className="h-[440px] sm:h-[480px]" />
                 </div>
                 <div className="mt-5">
                   <ViewOnLinkedIn href={post.href} />

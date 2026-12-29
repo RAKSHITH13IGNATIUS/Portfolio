@@ -37,7 +37,7 @@ function TestTerminal() {
         transition={{ duration: 1, ease, delay: 0.5 }}
         className="relative rounded-3xl bg-gradient-to-br from-blue-500/40 via-zinc-700/40 to-rose-500/40 p-px shadow-[-24px_24px_70px_-36px_rgb(37_99_235/0.55),24px_30px_80px_-36px_rgb(225_29_72/0.6)]"
       >
-        <div className="rounded-[calc(1.5rem-1px)] bg-zinc-950 p-6 font-mono text-[13px] leading-relaxed text-zinc-400">
+        <div className="rounded-[calc(1.5rem-1px)] bg-zinc-950 p-4 font-mono text-[11px] leading-relaxed text-zinc-400 sm:p-6 sm:text-[13px]">
           <div className="mb-4 flex items-center gap-1.5">
             <span className="size-3 rounded-full bg-blue-500" />
             <span className="size-3 rounded-full bg-zinc-600" />
@@ -51,9 +51,9 @@ function TestTerminal() {
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 1 + i * 0.15 }}
-              className="flex gap-3 truncate text-zinc-200"
+              className="flex min-w-0 gap-2 text-zinc-200 sm:gap-3"
             >
-              <span className="w-16 shrink-0 text-blue-400">{line.key}</span>
+              <span className="w-14 shrink-0 text-blue-400 sm:w-16">{line.key}</span>
               <span className="truncate">{line.value}</span>
             </motion.p>
           ))}
@@ -127,7 +127,7 @@ export function Hero() {
 
       <motion.div
         style={{ scale, opacity }}
-        className="relative mx-auto grid min-h-screen max-w-6xl origin-top items-center gap-16 px-6 pt-28 pb-36 lg:grid-cols-[1.25fr_1fr] lg:gap-20 [@media(max-height:820px)]:pt-20 [@media(max-height:820px)]:pb-32"
+        className="relative mx-auto grid min-h-screen max-w-6xl origin-top grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 pt-24 pb-36 sm:gap-16 sm:pt-28 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-20 [@media(max-height:820px)]:pt-20 [@media(max-height:820px)]:pb-32"
       >
         <div>
           <motion.div style={{ y: badgeY }}>
@@ -181,12 +181,12 @@ export function Hero() {
                 <MapPin size={14} /> {profile.location}
               </li>
               <li>
-                <a href={`mailto:${profile.email}`} className="flex items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white">
+                <a href={`mailto:${profile.email}`} className="flex min-h-9 items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white">
                   <Mail size={14} /> {profile.email}
                 </a>
               </li>
               <li>
-                <a href={profile.phoneHref} className="flex items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white">
+                <a href={profile.phoneHref} className="flex min-h-9 items-center gap-1.5 hover:text-zinc-950 dark:hover:text-white">
                   <Phone size={14} /> {profile.phone}
                 </a>
               </li>

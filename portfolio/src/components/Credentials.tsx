@@ -42,7 +42,7 @@ export function Credentials() {
                         href={item.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="group inline-flex items-center gap-1 font-medium hover:text-zinc-950 dark:hover:text-white"
+                        className="group inline-flex items-center gap-1 py-1.5 font-medium hover:text-zinc-950 dark:hover:text-white"
                       >
                         {item.title}
                         <ArrowUpRight
