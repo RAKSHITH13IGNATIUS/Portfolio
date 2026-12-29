@@ -42,7 +42,7 @@ function trackPointer(e: MouseEvent<HTMLElement>) {
 
 export function Skills() {
   return (
-    <section id="skills" className="relative z-10 page pt-12 pb-28">
+    <section id="skills" className="relative z-10 page pt-6 pb-28 sm:pt-10">
       <SectionHeading
         index="01"
         eyebrow="Toolkit"

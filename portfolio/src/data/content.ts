@@ -7,7 +7,7 @@ export const profile = {
   phone: '+91 93531 52727',
   phoneHref: 'tel:+919353152727',
   summary:
-    'B.Tech CSE (2026) engineer specializing in test automation, CI/CD quality gates, functional/regression/API testing, and LLM-powered automation pipelines. Recognized among top performers at NASSCOM Innovation Event, Mumbai (2026). Agile Scrum Master who loves building things from scratch.',
+    'QA engineer (B.Tech CSE ’26) who builds test automation, CI/CD quality gates and AI pipelines, from scratch.',
   github: 'https://github.com/RAKSHITH13IGNATIUS',
   linkedin: 'https://www.linkedin.com/in/rakshith-ignatius/',
 }
