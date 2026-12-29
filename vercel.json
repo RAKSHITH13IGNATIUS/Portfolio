@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "installCommand": "npm install --prefix portfolio --no-audit --no-fund",
-  "buildCommand": "npm run build --prefix portfolio",
-  "outputDirectory": "portfolio/dist"
+  "installCommand": "if [ -d portfolio ]; then cd portfolio; fi; npm install --no-audit --no-fund",
+  "buildCommand": "if [ -d portfolio ]; then npm run build --prefix portfolio && rm -rf dist && cp -r portfolio/dist dist; else npm run build; fi",
+  "outputDirectory": "dist"
 }
