@@ -1,0 +1,11 @@
+{
+  "name": "rakshith-portfolio-root",
+  "private": true,
+  "description": "Deployment wrapper: the site lives in portfolio/. Vercel reads the Node version from here.",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "npm run build --prefix portfolio"
+  }
+}
